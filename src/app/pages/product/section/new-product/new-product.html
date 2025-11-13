@@ -1,0 +1,23 @@
+<div class="container">
+    <h1>nuevo producto</h1>
+    <form [formGroup]="nuevoProducto">
+        <div class="mb-3">
+        <label for="titulo">titulo</label>
+        <input id="titulo" type="text" class="form-control" formControlName="titulo">
+        </div>
+        <div class="mb-3">
+        <label for="descripcion">descripcion</label>
+        <input id="descripcion" type="text" class="form-control" formControlName="descripcion">
+        </div>
+        <div class="mb-3">
+        <label for="precio">precio</label>
+        <input id="precio" type="number" class="form-control" formControlName="precio">
+        </div>
+        <button type="submit" class="btn btn-primary w-100"[disabled]="!nuevoProducto.valid">Agregar</button>
+    </form>
+
+    <ul class="list-group" *ngFor="let Libro of coleccionProductos">
+  <li class="list-group-item">{{Libro.titulo}} - {{Libro.precio}}</li>
+</ul>
+</div>
+  

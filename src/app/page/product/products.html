@@ -1,0 +1,91 @@
+<!--
+ lg- larger
+ tamaño de pantalla mas grande -> pc; televisor
+
+ md- media
+ tamaño de pantalla medio -> table
+
+ sm- small
+ tamaño de pantalla pequeño -> celullar
+ --> 
+<div class="container">
+<div id="carouselExampleAutoplaying" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://i.ytimg.com/vi/ensYVuhzcLY/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDO07DPu6D87MA5XNpvb1WZPYCEWw" class="d-block w-100"  alt="">
+    </div>
+    <div class="carousel-item">
+      <img src="https://www.lanormallibros.com.ar/media/libros/0a0e1967dc144e30c59307ac5ab12a16.jpg" class="d-block w-100" alt="..." >
+    </div>
+    <div class="">
+      <img src="" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+
+    <div class="row">
+        <div *ngFor="let i of Libros" class="col-lg-3 cold-md-6 col-sm-12 col-xs-12 mb-4">
+            <div class="card" style="width: 18rem;">
+                <img src="{{i.img}}" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h4 class="card-title">{{i.titulo}}</h4>
+                    <h5 class="card-text">
+                        {{i.autor}}
+                    </h5>
+                    <h4 class="card-text">
+                        {{i.precio}}
+                    </h4>
+                    <p class="card-text">
+                       {{i.descripcion}}
+                    </p>
+                    <a href="#" class="btn btn-primary">Go somewhere</a>
+
+                    <!---->
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#verMas" (click)="verMas(i)" >
+                        Ver Màs
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+    </div>
+</div>
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Launch demo modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">{{productoSeleccionado?.titulo}}</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-img">
+           <img src="{{productoSeleccionado?.img}}" alt="productoSeleccionado?.alt">
+        </div>
+        
+        ...
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>
